@@ -1,4 +1,4 @@
-const CACHE_NAME = 'world-archive-universal-search-v3';
+const CACHE_NAME = 'world-archive-desktop-workspace-v1';
 const APP_FILES = ['./','./index.html','./manifest.json','./manifest-purple.json','./manifest-blue.json','./icons/icon-purple-192.png','./icons/icon-purple-512.png','./icons/icon-blue-192.png','./icons/icon-blue-512.png'];
 self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
